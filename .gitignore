@@ -1,0 +1,7 @@
+# nessun file pesante: niente video/audio/node_modules
+*.mp4
+*.wav
+*.mp3
+node_modules/
+.DS_Store
+.vercel

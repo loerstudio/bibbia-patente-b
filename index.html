@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e1116">
+<meta name="description" content="Tutta la teoria della patente B per superare il quiz: numeri a memoria, trabocchetti e 24 lezioni.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Patente B">
+<title>Bibbia Patente B — Teoria per il quiz</title>
+<style>
+  :root{
+    --bg:#0e1116; --card:#171b22; --card2:#1d222b; --ink:#e8ecf2; --muted:#9aa6b6;
+    --line:#2a313c; --accent:#4da3ff; --accent2:#7c5cff;
+    --num-bg:#10261f; --num-bd:#1f6f4f; --num-ink:#5ee9a8;
+    --trap-bg:#2a1416; --trap-bd:#8a2b2f; --trap-ink:#ff9aa0;
+    --tip-bg:#241f10; --tip-bd:#8a6a1f; --tip-ink:#ffd66b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-text-size-adjust:100%}
+  .wrap{max-width:820px;margin:0 auto;padding:20px 18px 80px}
+  header.hero{padding:30px 20px;border-radius:18px;margin-bottom:22px;
+    background:linear-gradient(135deg,#16243a,#1a1430);border:1px solid var(--line)}
+  header.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:-.5px}
+  header.hero p{margin:4px 0;color:var(--muted);font-size:14px}
+  .pill{display:inline-block;background:#0c1622;border:1px solid var(--line);color:var(--accent);
+    border-radius:999px;padding:3px 11px;font-size:12px;font-weight:600;margin:8px 6px 0 0}
+  h2.sec{font-size:13px;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);
+    margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+  .lesson{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden}
+  .lesson > summary{list-style:none;cursor:pointer;padding:15px 18px;display:flex;align-items:center;gap:12px;
+    font-weight:700;font-size:17px;user-select:none}
+  .lesson > summary::-webkit-details-marker{display:none}
+  .lesson > summary:hover{background:var(--card2)}
+  .lesson .n{flex:0 0 34px;height:34px;border-radius:9px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;font-size:15px}
+  .lesson .body{padding:4px 18px 18px;border-top:1px solid var(--line)}
+  .lesson .arrow{margin-left:auto;color:var(--muted);transition:transform .2s}
+  .lesson[open] .arrow{transform:rotate(90deg)}
+  h4{margin:18px 0 8px;font-size:15px;color:#fff}
+  ul{margin:8px 0;padding-left:20px}
+  li{margin:5px 0}
+  b,strong{color:#fff}
+  .box{border-radius:11px;padding:11px 14px;margin:12px 0;font-size:14.5px}
+  .box .h{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;display:flex;gap:7px;align-items:center}
+  .num{background:var(--num-bg);border:1px solid var(--num-bd)} .num .h{color:var(--num-ink)}
+  .trap{background:var(--trap-bg);border:1px solid var(--trap-bd)} .trap .h{color:var(--trap-ink)}
+  .tip{background:var(--tip-bg);border:1px solid var(--tip-bd)} .tip .h{color:var(--tip-ink)}
+  .box ul{padding-left:18px;margin:4px 0}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+  th{background:var(--card2);color:var(--accent)}
+  code{background:#0c1622;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px;color:var(--num-ink)}
+  .toc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .toc a{display:block;background:var(--card2);border:1px solid var(--line);border-radius:9px;
+    padding:9px 11px;color:var(--ink);text-decoration:none;font-size:13.5px}
+  .toc a:hover{border-color:var(--accent)}
+  .toc a b{color:var(--accent);margin-right:6px}
+  .big{font-size:15px}
+  .kbd{color:var(--num-ink);font-weight:800}
+  .controls{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin-bottom:6px;display:flex;gap:8px}
+  .controls button{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--ink);
+    border-radius:9px;padding:9px;font-size:13px;font-weight:600;cursor:pointer}
+  .controls button:hover{border-color:var(--accent)}
+  @media(max-width:560px){.toc{grid-template-columns:1fr}}
+  @media print{body{background:#fff;color:#000}.lesson .body{display:block!important}.controls{display:none}
+    .lesson,.card,header.hero{break-inside:avoid}}
+  hr{border:none;border-top:1px solid var(--line);margin:16px 0}
+  .mini{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>📘 Bibbia Patente B</h1>
+  <p>Tutta la teoria dei tuoi 24 video, distillata per superare il quiz ministeriale.</p>
+  <p class="mini">Vero/Falso · 30 domande · 30 minuti · <b style="color:#5ee9a8">max 3 errori</b> per passare.</p>
+  <span class="pill">24 lezioni</span><span class="pill">numeri a memoria</span><span class="pill">trabocchetti</span><span class="pill">stampabile</span>
+</header>
+
+<div class="card">
+  <h4 style="margin-top:4px">⚡ Come usare questo documento OGGI</h4>
+  <ul class="big">
+    <li><b>1.</b> Leggi la sezione <b>NUMERI A MEMORIA</b> e <b>PAROLE-TRABOCCHETTO</b> qui sotto — è il 50% dell'esame.</li>
+    <li><b>2.</b> Apri ogni lezione (clicca il titolo), leggi <b>Regole chiave</b> e i riquadri rossi <b>Trabocchetti</b>.</li>
+    <li><b>3.</b> Poi <b>macina quiz veri</b> sull'app "Quiz Patente Ufficiale" (gratis): le domande d'esame escono SOLO dal database ministeriale. Sbaglia → torna qui a quella lezione → ripeti.</li>
+  </ul>
+</div>
+
+<h2 class="sec">🔢 I numeri da sapere a memoria</h2>
+<div class="card">
+  <table>
+    <tr><th>Tema</th><th>Numero</th></tr>
+    <tr><td><b>Limiti velocità</b> (urbana / extra secondaria / extra principale / autostrada)</td><td><span class="kbd">50 / 90 / 110 / 130</span> km/h</td></tr>
+    <tr><td>Con <b>pioggia</b>: extraurbana principale / autostrada</td><td><span class="kbd">90 / 110</span> km/h (−20)</td></tr>
+    <tr><td><b>Neopatentati</b> (3 anni): extra principale / autostrada</td><td><span class="kbd">90 / 100</span> km/h</td></tr>
+    <tr><td><b>Alcol</b>: limite generale</td><td><span class="kbd">0,5 g/l</span></td></tr>
+    <tr><td><b>Alcol</b>: neopatentati / under 21 / professionali / rimorchio &gt;3,5t</td><td><span class="kbd">0,0 g/l</span> (zero!)</td></tr>
+    <tr><td><b>Ebbrezza grave</b> (→ revisione)</td><td>oltre <span class="kbd">1,5 g/l</span></td></tr>
+    <tr><td><b>Patente a punti</b>: si parte da / massimo / recupero corso</td><td><span class="kbd">20 / 30 / +6</span></td></tr>
+    <tr><td>Punti <b>raddoppiati</b> per neopatentati nei primi</td><td><span class="kbd">3 anni</span></td></tr>
+    <tr><td><b>Ciclomotore</b>: cilindrata / velocità max</td><td><span class="kbd">50 cm³ / 45</span> km/h</td></tr>
+    <tr><td><b>Autovettura</b> = fino a / <b>Autobus</b> = da</td><td><span class="kbd">9 posti / 10</span> posti</td></tr>
+    <tr><td><b>Rimorchio leggero</b> / <b>mezzo pesante</b></td><td>≤ <span class="kbd">750 kg</span> / &gt; <span class="kbd">3,5 t</span></td></tr>
+    <tr><td><b>Segnale di pericolo</b> / <b>preavviso incrocio</b>: posto a</td><td><span class="kbd">150 m</span></td></tr>
+    <tr><td><b>Distanza divieto sosta</b> dall'incrocio (sempre vietato)</td><td>primi <span class="kbd">5 m</span></td></tr>
+    <tr><td><b>Divieto di sosta urbano</b> vale dalle</td><td><span class="kbd">8 alle 20</span> (fuori città 24h)</td></tr>
+    <tr><td><b>Triangolo</b>: extraurbana / autostrada (dietro)</td><td><span class="kbd">50 m / 100 m</span></td></tr>
+    <tr><td><b>Fermata bus</b>: lascia / <b>distributore</b>: lascia</td><td><span class="kbd">15 m / 5 m</span></td></tr>
+    <tr><td><b>Battistrada minimo</b>: auto / moto</td><td><span class="kbd">1,6 mm / 1 mm</span></td></tr>
+    <tr><td><b>Corsia di emergenza</b>: sosta max</td><td><span class="kbd">3 ore</span></td></tr>
+    <tr><td><b>Età patenti</b>: AM / A1-B1 / A2-B / A</td><td><span class="kbd">14 / 16 / 18 / 24</span></td></tr>
+    <tr><td><b>Rinnovo patente</b>: ≤50 / 50-70 / 70-80 / &gt;80 anni</td><td>ogni <span class="kbd">10 / 5 / 3 / 2</span> anni</td></tr>
+  </table>
+</div>
+
+<h2 class="sec">🪤 Le parole-trabocchetto del quiz</h2>
+<div class="card">
+  <p class="big">Il quiz è vero/falso e gioca su <b>una sola parola</b>. Quando la vedi, fermati e ragiona:</p>
+  <div class="box trap">
+    <div class="h">⚠️ parole "assolute" — spesso rendono la frase FALSA</div>
+    <ul>
+      <li><b>SEMPRE / MAI / SOLO / TUTTI / NESSUNO</b> → quasi sempre c'è un'eccezione → tendenzialmente <b>FALSO</b>.</li>
+      <li><i>"Devo SEMPRE fermarmi al dare precedenza"</i> → FALSO (fermarsi è solo allo STOP).</li>
+      <li><i>"In curva non si sorpassa MAI"</i> → FALSO (su senso unico / 2 corsie per senso si può).</li>
+    </ul>
+  </div>
+  <div class="box tip">
+    <div class="h">💡 parole "permissive" — spesso rendono la frase VERA</div>
+    <ul>
+      <li><b>PUÒ / È CONSENTITO / ANCHE / SALVO</b> → spesso descrivono un'eccezione reale → tendenzialmente <b>VERO</b>.</li>
+      <li>Attento però a <b>ANCHE</b>: <i>"col divieto di sosta non posso ANCHE fermarmi"</i> → FALSO (la fermata è consentita).</li>
+    </ul>
+  </div>
+  <div class="box trap">
+    <div class="h">🎯 le 8 confusioni che fregano tutti</div>
+    <ul>
+      <li><b>Fermata</b> (resto a bordo, breve) ≠ <b>Sosta</b> (parcheggio, abbandono) ≠ <b>Arresto</b> (obbligato: semaforo, vigile).</li>
+      <li><b>Divieto di SOSTA</b> (1 barra) = posso fermarmi · <b>Divieto di FERMATA</b> (2 barre a croce) = non posso né fermarmi né sostare.</li>
+      <li><b>Triangolo punta in SU</b> = pericolo · <b>punta in GIÙ</b> = dare precedenza (è di precedenza, NON di pericolo).</li>
+      <li><b>Tondo blu</b> = obbligo · <b>Quadrato</b> = indicazione (es. senso unico quadrato NON è un obbligo).</li>
+      <li><b>Velocità MINIMA</b> (tondo blu) = almeno · <b>Velocità CONSIGLIATA</b> (quadrato) = facoltativa.</li>
+      <li><b>Fondo verde</b> = autostrada · <b>blu</b> = extraurbana · <b>bianco</b> = urbana · <b>giallo</b> = cantiere temporaneo.</li>
+      <li><b>Resp. PENALE</b> = solo conducente · <b>resp. CIVILE</b> = conducente + proprietario.</li>
+      <li>Peso <b>"a pieno carico"</b> = dal libretto · peso <b>"al passaggio"</b> = quello reale in quel momento.</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="sec">📑 Le 24 lezioni</h2>
+<div class="controls">
+  <button onclick="document.querySelectorAll('.lesson').forEach(d=>d.open=true)">Apri tutte</button>
+  <button onclick="document.querySelectorAll('.lesson').forEach(d=>d.open=false)">Chiudi tutte</button>
+</div>
+<div class="card">
+  <div class="toc">
+    <a href="#l1"><b>1</b>Definizioni e veicoli</a>
+    <a href="#l2"><b>2</b>Segnali di pericolo</a>
+    <a href="#l3"><b>3</b>Segnali di precedenza</a>
+    <a href="#l4"><b>4</b>Segnali di divieto</a>
+    <a href="#l5"><b>5</b>Segnali di obbligo</a>
+    <a href="#l6"><b>6</b>Segnali di indicazione</a>
+    <a href="#l7"><b>7</b>Segnali temporanei</a>
+    <a href="#l8"><b>8</b>Pannelli integrativi</a>
+    <a href="#l9"><b>9</b>Semafori e vigile</a>
+    <a href="#l10"><b>10</b>Segnaletica orizzontale</a>
+    <a href="#l11"><b>11</b>Luci e dispositivi</a>
+    <a href="#l12"><b>12</b>Limiti di velocità</a>
+    <a href="#l13"><b>13</b>Posizione sulla strada</a>
+    <a href="#l14"><b>14</b>Precedenze</a>
+    <a href="#l15"><b>15</b>Sorpasso</a>
+    <a href="#l16"><b>16</b>Fermata e sosta</a>
+    <a href="#l17"><b>17</b>Trasporto e autostrada</a>
+    <a href="#l18"><b>18</b>Comportamento</a>
+    <a href="#l19"><b>19</b>Incidenti, alcol, soccorso</a>
+    <a href="#l20"><b>20</b>Patente e punti</a>
+    <a href="#l21"><b>21</b>Tenuta strada, gomme</a>
+    <a href="#l22"><b>22</b>Inquinamento e spie</a>
+    <a href="#l23"><b>23</b>Veicoli a due ruote</a>
+    <a href="#l24"><b>24</b>Rimorchio e traino</a>
+  </div>
+</div>
+
+<!-- ============ LEZIONE 1 ============ -->
+<details class="lesson" id="l1"><summary><span class="n">1</span> Definizioni stradali e veicoli <span class="arrow">▶</span></summary>
+<div class="body">
+<h4>Classificazione veicoli</h4>
+<ul>
+<li><b>Senza motore</b>: velocipede (bici), trazione animale, trazione a braccia.</li>
+<li><b>Ciclomotore</b>: ≤ 50 cm³ e ≤ 45 km/h. 2 ruote = ciclomotore; 3 = triciclo leggero (Ape); 4 = quadriciclo leggero (microcar).</li>
+<li><b>Motoveicoli</b> (&gt;50 cm³): motocicli (lo scooter è un motociclo automatico), motocarri, tricicli e quadricicli non leggeri.</li>
+<li><b>Autoveicoli</b> = più di 4 ruote (i quadricicli NON lo sono): autovettura (≤ 9 posti), autobus (≥ 10 posti), autocarro, trattore stradale, autocaravan (camper: si dorme/cucina solo da fermi).</li>
+<li><b>Complessi</b>: autotreno (motrice+rimorchio), autoarticolato (trattore+semirimorchio), autosnodato.</li>
+<li><b>Rimorchi</b>: leggero ≤ 750 kg, non leggero &gt; 750 kg. Il <b>carrello appendice NON è un rimorchio</b> (è parte del veicolo).</li>
+<li><b>Filobus</b> = elettrico col filo · <b>Tram</b> = elettrico su rotaie.</li>
+</ul>
+<h4>Definizioni stradali</h4>
+<ul>
+<li><b>Strada</b> = tutto (carreggiata + marciapiedi + banchine + piste). <b>Carreggiata</b> = solo dove scorrono i veicoli.</li>
+<li>Si circola a <b>destra</b>; la sinistra serve per sorpassare.</li>
+<li><b>Salvagente</b> = isola rialzata che protegge chi sale/scende dai mezzi pubblici → NON è un marciapiede.</li>
+<li><b>Autostrada</b>: cartello <b>verde</b>, recintata, spartitraffico invalicabile. <b>Extraurbana principale</b>: identica ma cartello <b>blu</b>.</li>
+<li><b>Revisione</b>: prima dopo 4 anni, poi ogni 2 anni.</li>
+</ul>
+<div class="box num"><div class="h">🔢 numeri</div>ciclomotore ≤ 50 cm³ / ≤ 45 km/h · autovettura ≤ 9 posti, autobus ≥ 10 · rimorchio leggero ≤ 750 kg · patente AM da 14 anni, B da 18 · revisione 4 anni poi ogni 2</div>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"Il ciclomotore può superare i 45 km/h" → <b>FALSO</b>.</li>
+<li>"Il quadriciclo leggero è un autoveicolo" → <b>FALSO</b> (è ciclomotore).</li>
+<li>"Il carrello appendice è un rimorchio" → <b>FALSO</b>.</li>
+<li>"Si può dormire nel camper in marcia" → <b>FALSO</b> (solo da fermi).</li>
+<li>"Il marciapiede fa parte della carreggiata" → <b>FALSO</b> (della strada sì, della carreggiata no).</li>
+<li>"La revisione si fa ogni anno" → <b>FALSO</b>.</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 2 ============ -->
+<details class="lesson" id="l2"><summary><span class="n">2</span> Segnali di PERICOLO <span class="arrow">▶</span></summary>
+<div class="body">
+<h4>Generalità</h4>
+<ul>
+<li><b>Gerarchia</b> (chi vince): 1° agente/vigile → 2° semaforo → 3° cartelli verticali → 4° strisce orizzontali.</li>
+<li>Forma: <b>triangolare punta in su</b>, bordo rosso, fondo bianco. Prima cosa da fare: <b>rallentare</b>.</li>
+<li>Posti a <b>150 m</b> dal pericolo. <b>Fondo giallo</b> = temporaneo (cantiere).</li>
+</ul>
+<h4>I segnali chiave</h4>
+<ul>
+<li><b>Dosso</b>: nel tratto in salita vietati sorpasso, inversione, retromarcia, sosta. Sorpasso in salita solo con ≥ 2 corsie per senso.</li>
+<li><b>Cunetta</b>: rischio aquaplaning (l'acqua si deposita in fondo).</li>
+<li><b>Passaggio a livello con BARRIERE</b> = 1 semaforo rosso fisso. Con <b>SEMIBARRIERE</b> = 2 semafori rossi alternati.</li>
+<li><b>Croce di Sant'Andrea</b>: solo nei passaggi a livello SENZA barriere. 1 croce = 1 binario; doppia croce = 2+ binari.</li>
+<li><b>Pannelli distanziometrici</b>: 3 barre=150 m, 2=100 m, 1=50 m (ogni barra = 50 m).</li>
+<li><b>Discesa pericolosa</b>: usa il freno motore (marcia bassa), aumenta la distanza di sicurezza.</li>
+<li><b>Animali</b> (selvatici/domestici): NON suonare né abbagliare.</li>
+</ul>
+<div class="box num"><div class="h">🔢 numeri</div>segnale a 150 m · pannelli 150/100/50 m (barra = 50 m)</div>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"Tutti i segnali triangolari sono di pericolo" → <b>FALSO</b> (alcuni di precedenza).</li>
+<li>"Al passaggio a livello con barriere ci sono due semafori" → <b>FALSO</b> (uno solo, fisso).</li>
+<li>"La doppia croce di Sant'Andrea = un solo binario" → <b>FALSO</b> (due o più).</li>
+<li>"Si può sempre sorpassare in salita sul dosso" → <b>FALSO</b> (solo con ≥2 corsie per senso).</li>
+<li>"Vedo un animale → suono/abbaglio" → <b>FALSO</b>.</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 3 ============ -->
+<details class="lesson" id="l3"><summary><span class="n">3</span> Segnali di PRECEDENZA <span class="arrow">▶</span></summary>
+<div class="body">
+<ul>
+<li>Fanno parte dei <b>segnali di prescrizione</b> (con divieto e obbligo).</li>
+<li><b>Intersezione con precedenza a destra</b> (triangolo, due strade uguali): vale la regola della destra.</li>
+<li><b>Diritto di precedenza</b> (rombo giallo bordo nero): ho io la precedenza. <b>Fine</b> = stesso segnale sbarrato.</li>
+<li><b>DARE PRECEDENZA</b> (triangolo punta in giù): do precedenza, ma <b>mi fermo solo se serve</b>.</li>
+<li><b>STOP</b> (ottagono rosso): <b>obbligo di fermarmi SEMPRE</b>, anche se non arriva nessuno. Sostituisce il dare-precedenza quando manca la visibilità.</li>
+<li><b>Senso unico alternato</b>: freccia rossa dalla mia parte = do precedenza; bianca = ho precedenza. Se c'è un semaforo, <b>prevale il semaforo</b>.</li>
+</ul>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"Al DARE PRECEDENZA devo sempre fermarmi" → <b>FALSO</b> (solo se serve).</li>
+<li>"Allo STOP mi fermo solo se arrivano veicoli" → <b>FALSO</b> (sempre).</li>
+<li>"Lo STOP / il dare precedenza è un segnale di pericolo" → <b>FALSO</b> (di precedenza).</li>
+<li>"Semaforo e cartello in contrasto → seguo il cartello" → <b>FALSO</b> (vince il semaforo).</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 4 ============ -->
+<details class="lesson" id="l4"><summary><span class="n">4</span> Segnali di DIVIETO <span class="arrow">▶</span></summary>
+<div class="body">
+<ul>
+<li>Forma <b>circolare</b>, bordo rosso. Fanno parte dei segnali di prescrizione.</li>
+<li><b>Divieto di transito</b> (cerchio rosso pieno) ≠ <b>Senso vietato</b> (barra bianca orizzontale).</li>
+<li><b>Divieto di sorpasso</b>: NON vale per i veicoli senza motore e a 2 ruote a motore (moto, ciclomotori) → quelli si possono sorpassare.</li>
+<li><b>Mezzi pesanti</b> = &gt; 3,5 t a pieno carico che NON trasportano persone (gli autobus sono esenti).</li>
+<li><b>Peso "al passaggio"</b> = peso reale ora, NON quello del libretto.</li>
+</ul>
+<h4>Sosta / Fermata</h4>
+<ul>
+<li><b>Divieto di SOSTA</b> (1 barra rossa): vietato parcheggiare, ma la <b>fermata è consentita</b>. Urbano vale <b>8–20</b>; fuori città <b>24h</b>. Decade al primo incrocio (ma primi 5 m sempre vietati).</li>
+<li><b>Divieto di FERMATA</b> (2 barre a croce): vietate sia fermata sia sosta.</li>
+</ul>
+<div class="box num"><div class="h">🔢 numeri</div>mezzi pesanti &gt; 3,5 t · larghezza 2,30 m / altezza 3,50 m / lunghezza 10 m · divieto sosta urbano 8–20 (fuori 24h) · primi 5 m incrocio sempre vietati · distanziamento pesanti 100 m</div>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"Col divieto di SOSTA non posso fermarmi" → <b>FALSO</b> (la fermata si può).</li>
+<li>"Col divieto di sorpasso non posso sorpassare una moto" → <b>FALSO</b>.</li>
+<li>"Il divieto ai mezzi pesanti vale anche per gli autobus" → <b>FALSO</b>.</li>
+<li>"Il divieto di sosta urbano vale 24h" → <b>FALSO</b> (8–20).</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 5 ============ -->
+<details class="lesson" id="l5"><summary><span class="n">5</span> Segnali di OBBLIGO <span class="arrow">▶</span></summary>
+<div class="body">
+<ul>
+<li>Forma <b>circolare a fondo blu</b>, simbolo bianco. La barra rossa = fine dell'obbligo.</li>
+<li><b>Direzione obbligatoria</b> (freccia dritta/dx/sx): obbligo di andare lì, le altre direzioni vietate.</li>
+<li><b>Rotatoria</b> (tondo blu): indica il verso di rotazione; la precedenza la danno i segnali appositi.</li>
+<li><b>Velocità minima</b> (es. 30): obbligo di andare <b>almeno</b> a quella velocità (NON è un massimo).</li>
+<li><b>Pneumatici invernali</b> = sigla <b>M+S</b>. Le calze da neve NON sostituiscono catene/gomme invernali.</li>
+<li><b>ALT Polizia / ALT Stazione / Dogana</b>: sembrano divieti (cerchio rosso) ma sono <b>OBBLIGHI</b> di fermarsi.</li>
+</ul>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"La velocità minima è un limite massimo" → <b>FALSO</b> (è un minimo).</li>
+<li>"Le calze da neve sostituiscono le catene" → <b>FALSO</b>.</li>
+<li>"ALT Polizia / Dogana sono segnali di divieto" → <b>FALSO</b> (obblighi).</li>
+<li>"Al casello mi fermo anche col Telepass" → <b>FALSO</b> (corsia riservata).</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 6 ============ -->
+<details class="lesson" id="l6"><summary><span class="n">6</span> Segnali di INDICAZIONE <span class="arrow">▶</span></summary>
+<div class="body">
+<ul>
+<li><b>Informano</b>, non obbligano né vietano. Forma rettangolare/quadrata.</li>
+<li><b>Colore del fondo</b>: bianco = urbana · blu = extraurbana · verde = autostrada · marrone = turistico · arancione = scuolabus/taxi.</li>
+<li><b>Senso unico</b> (quadrato con freccia): è un'INDICAZIONE, NON un obbligo (l'obbligo è tondo blu).</li>
+<li><b>Velocità consigliata</b> (es. 60): è un consiglio, puoi andare anche più piano o più forte.</li>
+<li><b>Inizio centro abitato</b> (nome città): da qui limite 50 km/h e niente clacson salvo pericolo.</li>
+<li><b>Uso corsie autostrada 3 corsie</b>: centrale ≥ 60 km/h, sinistra ≥ 90 km/h.</li>
+</ul>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"Il senso unico quadrato è un obbligo" → <b>FALSO</b> (indicazione).</li>
+<li>"La velocità consigliata è un obbligo" → <b>FALSO</b>.</li>
+<li>"Fondo verde = strada extraurbana" → <b>FALSO</b> (verde = autostrada, blu = extraurbana).</li>
+<li>"I segnali di indicazione impongono obblighi" → <b>FALSO</b>.</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 7 ============ -->
+<details class="lesson" id="l7"><summary><span class="n">7</span> Segnali TEMPORANEI / cantieri <span class="arrow">▶</span></summary>
+<div class="body">
+<ul>
+<li>Cantieri/lavori = <b>fondo giallo</b>, ci sono finché durano i lavori poi vengono rimossi.</li>
+<li><b>Semaforo da cantiere</b> (giallo) e <b>palette operai</b> (verde = passa, rossa = stop): si rispettano come un semaforo normale.</li>
+<li><b>Delineatori di margine</b>: gialli a dx e sx = senso unico; bianchi a sx + rossi a dx = doppio senso.</li>
+<li><b>ECCEZIONE</b>: i delineatori di curva/tornante e le frecce, quando temporanei, NON sono gialli ma a <b>fondo ROSSO</b>.</li>
+<li><b>Deviazione mezzi pesanti</b>: con la patente B (auto) puoi proseguire dritto; deviano i veicoli oltre 7 t.</li>
+</ul>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"Tutti i segnali temporanei sono gialli" → <b>FALSO</b> (i delineatori di curva temporanei sono rossi).</li>
+<li>"La deviazione per i mezzi pesanti obbliga anche me con la patente B" → <b>FALSO</b>.</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 8 ============ -->
+<details class="lesson" id="l8"><summary><span class="n">8</span> Pannelli integrativi <span class="arrow">▶</span></summary>
+<div class="body">
+<ul>
+<li>Piccoli pannelli <b>sotto</b> un cartello che ne precisano la validità.</li>
+<li><b>"300 m"</b> (distanza) = il pericolo inizia fra quella distanza. <b>Doppia freccia + "3 km"</b> (estesa) = inizia subito e dura per quel tratto.</li>
+<li><b>Frecce</b>: sopra/alto = INIZIO · doppia = continuazione · basso = FINE.</li>
+<li>Validità cartelli: <b>0–24</b> salvo diversa indicazione. <b>Divieto di sosta</b>: città 8–20, fuori città 24h.</li>
+<li><b>Croce</b> = festivi · <b>due martelletti</b> = lavorativi/feriali.</li>
+<li>Pannello con un veicolo disegnato = vale solo per quella categoria. <b>"Eccetto…"</b> = vale per tutti tranne quella categoria.</li>
+<li><b>Sgombraneve in azione</b>: distanza minima 20 m.</li>
+</ul>
+<div class="box num"><div class="h">🔢 numeri</div>validità 0–24 di default · divieto sosta urbano 8–20 · sgombraneve 20 m</div>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"Distanza" e "estesa" sono uguali → <b>FALSO</b> (la doppia freccia indica l'estesa).</li>
+<li>Cartello con autoarticolato disegnato → con l'auto non mi riguarda.</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 9 ============ -->
+<details class="lesson" id="l9"><summary><span class="n">9</span> Semafori e segnali del vigile <span class="arrow">▶</span></summary>
+<div class="body">
+<h4>Semaforo</h4>
+<ul>
+<li><b>Rosso</b> = mi fermo prima della striscia. <b>Giallo</b> = mi fermo se posso in sicurezza, altrimenti sgombero l'incrocio. <b>Spento/giallo lampeggiante</b> = prudenza, valgono i cartelli o la precedenza a destra.</li>
+<li><b>Semaforo trasporto pubblico</b>: barra orizzontale bianca = rosso, verticale = verde.</li>
+<li><b>Corsie reversibili</b>: X rossa = chiusa, freccia verde giù = aperta, freccia gialla obliqua = stai per dover cambiare.</li>
+<li><b>2 luci rosse lampeggianti</b> = passaggio a livello senza barriere/semibarriere e ponti mobili.</li>
+</ul>
+<h4>Il vigile (memorizza!)</h4>
+<ul>
+<li><b>Braccia allargate</b> (di fronte o di spalle) = ROSSO per chi gli sta davanti/dietro; chi è di lato ha verde.</li>
+<li><b>Vigile di profilo / fianco verso di te</b> = VERDE → puoi andare.</li>
+<li><b>Braccio alzato verticale</b> = GIALLO.</li>
+</ul>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"Braccia allargate del vigile = verde per chi gli sta davanti" → <b>FALSO</b> (è rosso).</li>
+<li>"Vigile di profilo = stop" → <b>FALSO</b> (è verde).</li>
+<li>L'agente vince su tutto, anche sul semaforo.</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 10 ============ -->
+<details class="lesson" id="l10"><summary><span class="n">10</span> Segnaletica orizzontale (strisce) <span class="arrow">▶</span></summary>
+<div class="body">
+<ul>
+<li><b>Asse continuo</b> = doppio senso. La <b>striscia continua</b> vieta: oltrepassarla per sorpassare, svolta a sinistra, inversione, marcia a cavallo.</li>
+<li><b>Tratteggiata</b>: puoi sorpassare/svoltare a sx; <b>a cavallo resta sempre vietato</b>. Inversione solo se tratteggiata + doppio senso.</li>
+<li><b>Mista (continua+tratteggiata)</b>: vale ciò che hai <b>dalla tua parte</b>.</li>
+<li><b>Corsia di emergenza</b> (autostrada): sosta max <b>3 ore</b> solo per emergenza.</li>
+<li><b>Strisce trasversali</b>: continua = ti fermi solo se c'è segnale di arresto; con STOP scritto + cartello = fermarsi sempre; con triangoli (denti) = dare precedenza.</li>
+<li><b>Stalli</b>: bianchi = liberi, blu = a pagamento, gialli = riservati. <b>Fermata bus</b>: zigzag gialli → sosta vietata, fermata sì; senza segnaletica lascia 15 m dal palo.</li>
+</ul>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"La striscia continua vieta il sorpasso in assoluto" → <b>FALSO</b> (se resti nella tua corsia senza oltrepassarla si può).</li>
+<li>"Con la tratteggiata posso marciare a cavallo" → <b>FALSO</b>.</li>
+<li>"In corsia di emergenza posso sostare quanto voglio" → <b>FALSO</b> (max 3 ore).</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 11 ============ -->
+<details class="lesson" id="l11"><summary><span class="n">11</span> Luci e dispositivi ⭐ <span class="arrow">▶</span></summary>
+<div class="body">
+<h4>Quando gli ANABBAGLIANTI sono obbligatori</h4>
+<ul>
+<li>Da mezz'ora dopo il tramonto a mezz'ora prima dell'alba.</li>
+<li>Sempre, anche di giorno: in <b>galleria</b>, con <b>pioggia/nebbia/neve</b>, su <b>extraurbana e autostrada</b>, sui <b>veicoli a 2 ruote</b>, trasportando <b>feriti/malati gravi</b>.</li>
+</ul>
+<h4>ABBAGLIANTI</h4>
+<ul>
+<li>Solo <b>fuori dai centri abitati</b> e <b>quando non incroci nessuno</b>. Si commutano in anabbaglianti se incroci un veicolo/pedone o segui qualcuno.</li>
+<li>Il <b>lampeggio</b> è consentito (anche in città) per avvertire o segnalare il sorpasso.</li>
+</ul>
+<h4>Spie / luci</h4>
+<ul>
+<li>Posizione/anabbaglianti/fendinebbia anteriore/frecce = spia <b>verde</b>. Abbaglianti = <b>blu</b>. Retronebbia = <b>giallo</b>. 4 frecce = <b>rosso</b>.</li>
+<li><b>Retronebbia (posteriore)</b> = obbligatorio; <b>fendinebbia anteriore</b> = facoltativo.</li>
+<li><b>Catadiottri</b>: non hanno luce propria, riflettono → funzionano sempre. Dietro rossi, lati gialli, davanti bianchi. Sui rimorchi quelli posteriori sono <b>triangolari</b>.</li>
+<li><b>Triangolo + gilet</b>: triangolo obbligatorio fuori dai centri abitati, facoltativo in città.</li>
+<li><b>Cinture</b>: obbligatorie per tutti, davanti e dietro. <b>Seggiolino</b> fino a 1,50 m; se davanti, disattiva l'airbag.</li>
+</ul>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"Per trasportare feriti uso gli abbaglianti" → <b>FALSO</b> (anabbaglianti).</li>
+<li>"Gli abbaglianti si usano anche in città accesi fissi" → <b>FALSO</b> (solo il lampeggio).</li>
+<li>"Il fendinebbia posteriore è facoltativo" → <b>FALSO</b> (obbligatorio); l'anteriore sì.</li>
+<li>"I catadiottri si accendono" → <b>FALSO</b> (riflettono soltanto).</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 12 ============ -->
+<details class="lesson" id="l12"><summary><span class="n">12</span> Limiti di velocità ⭐ <span class="arrow">▶</span></summary>
+<div class="body">
+<table>
+<tr><th>Strada</th><th>Limite</th><th>Pioggia</th><th>Neopatentato</th></tr>
+<tr><td>Urbana</td><td>50</td><td>50</td><td>50</td></tr>
+<tr><td>Extraurbana secondaria</td><td>90</td><td>90</td><td>90</td></tr>
+<tr><td>Extraurbana principale</td><td>110</td><td>90</td><td>90</td></tr>
+<tr><td>Autostrada</td><td>130</td><td>110</td><td>100</td></tr>
+</table>
+<ul>
+<li><b>Pioggia</b>: −20 km/h su extraurbana principale e autostrada.</li>
+<li><b>Neopatentati</b> (3 anni): max 90 su extra principale, max 100 in autostrada.</li>
+<li>Con <b>rimorchio/autotreno</b>: 50 urbana, 70 extraurbana, 80 autostrada.</li>
+</ul>
+<h4>Spazio di arresto e distanza di sicurezza</h4>
+<ul>
+<li>Arresto = spazio di <b>reazione</b> (~1 secondo) + spazio di <b>frenata</b>.</li>
+<li><b>Spazio di reazione</b> = (velocità ÷ 10) × 3. Es. a 50 → 15 m.</li>
+<li><b>Spazio totale di arresto</b> = (velocità ÷ 10) × se stesso. Es. a 50 → 25 m.</li>
+<li>Distanze fisse: <b>sgombraneve 20 m</b>, sorpasso tra autocarri 100 m.</li>
+</ul>
+<div class="box num"><div class="h">🔢 numeri</div>50/90/110/130 · pioggia 110→90, 130→110 · neopatentato 90/100 · rimorchio 50/70/80</div>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"Il neopatentato in autostrada va max 90" → <b>FALSO</b> (è 100; 90 è sulla extraurbana principale).</li>
+<li>"Con la pioggia cala anche il limite urbano" → <b>FALSO</b> (resta 50).</li>
+<li>"Posso sempre andare al limite massimo" → <b>FALSO</b> (va adeguato a traffico/meteo).</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 13 ============ -->
+<details class="lesson" id="l13"><summary><span class="n">13</span> Posizione sulla carreggiata <span class="arrow">▶</span></summary>
+<div class="body">
+<ul>
+<li>Si circola vicino al <b>margine destro</b>; la sinistra serve per sorpassare.</li>
+<li>Ancora più a destra in: strettoie, curve, dossi, scarsa visibilità, e <b>quando sto per essere sorpassato</b>.</li>
+<li><b>Biciclette</b>: in fila indiana, mai affiancate.</li>
+<li><b>Cambio corsia</b>: specchietto → freccia → mi sposto (con spazio libero dietro). Si cambia finché la linea è tratteggiata.</li>
+<li><b>Svolta a sinistra</b> (doppio senso): mi porto verso la mezzeria, lascio il centro dell'incrocio alla mia destra. (Senso unico: vicino al margine sinistro.)</li>
+<li><b>Rotatoria</b>: ci giro attorno, NON lascio il centro a destra; do precedenza a chi è già dentro.</li>
+<li><b>Inversione vietata</b>: striscia continua, dossi, curve, scarsa visibilità, senso unico, autostrada, gallerie.</li>
+</ul>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"In rotatoria lascio il centro a destra" → <b>FALSO</b> (ci giro attorno).</li>
+<li>"La corsia centrale (senza frecce) può svoltare" → <b>FALSO</b> (solo dritto).</li>
+<li>"Andare molto piano non è mai un problema" → <b>FALSO</b> (intralcio/pericolo).</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 14 ============ -->
+<details class="lesson" id="l14"><summary><span class="n">14</span> Precedenze <span class="arrow">▶</span></summary>
+<div class="body">
+<ul>
+<li><b>Regola generale</b>: do precedenza a chi viene da <b>destra</b>. Incrocio semplice senza segnali/tram: i veicoli proseguono in <b>senso orario</b>.</li>
+<li>Conta solo se un veicolo <b>incrocia la mia traiettoria</b> (segui tutta la freccia fino in fondo).</li>
+<li>Do precedenza a <b>destra E sinistra</b> con: STOP, dare precedenza, uscendo da parcheggio/privata/garage, in retromarcia/inversione.</li>
+<li><b>Tram e treno</b>: precedenza assoluta (da dx e sx), il tram passa sempre per primo.</li>
+<li><b>Mezzi di soccorso</b> con sirena + lampeggiante: precedenza da dx e sx.</li>
+</ul>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"Il senso orario vale sempre" → <b>FALSO</b> (solo incroci semplici senza segnali/tram).</li>
+<li>"Il veicolo eccezionale/lungo ha la precedenza" → <b>FALSO</b> (è un veicolo come gli altri).</li>
+<li>"Un veicolo che mi passa vicino occupa la destra" → <b>FALSO</b> (solo se incrocia la traiettoria).</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 15 ============ -->
+<details class="lesson" id="l15"><summary><span class="n">15</span> Sorpasso <span class="arrow">▶</span></summary>
+<div class="body">
+<ul>
+<li><b>3 condizioni</b> prima di sorpassare: visibilità, spazio per sorpassare e rientrare, nessuno (davanti/dietro) sta già sorpassando. Rientro solo quando lo vedo nello specchietto.</li>
+<li>Tempo/spazio dipendono <b>soprattutto dalla differenza di velocità</b> (oltre che dalla lunghezza del veicolo).</li>
+<li><b>Sorpasso a destra</b> consentito: chi precede ha messo la freccia a sx / si accosta a sx; tram in marcia con spazio; tram fermo <b>solo col salvagente</b>.</li>
+<li><b>Vietato</b> sorpassare: con divieto, su striscia continua, scarsa visibilità/nebbia, curve, dossi, incroci non regolati, passaggi a livello senza barriere, quando un veicolo è fermo per far attraversare un pedone.</li>
+<li><b>Consentito anche in curva/dosso</b>: su senso unico, con 2 corsie per senso, carreggiate separate.</li>
+</ul>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"In curva non si sorpassa mai" → <b>FALSO</b> (senso unico / 2 corsie per senso sì).</li>
+<li>"Il tram fermo si sorpassa sempre a destra" → <b>FALSO</b> (solo col salvagente).</li>
+<li>"Lo spazio di sorpasso dipende solo dalla lunghezza" → <b>FALSO</b> (soprattutto dalla differenza di velocità).</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 16 ============ -->
+<details class="lesson" id="l16"><summary><span class="n">16</span> Arresto, fermata e sosta <span class="arrow">▶</span></summary>
+<div class="body">
+<ul>
+<li><b>Arresto</b> = interruzione obbligata (semaforo, vigile, precedenza). <b>Fermata</b> = volontaria e brevissima, resto a bordo. <b>Sosta</b> = parcheggio, abbandono il veicolo.</li>
+<li>Vietato fermarsi per chiedere informazioni agli agenti del traffico.</li>
+<li><b>Vietate fermata E sosta</b>: divieto di fermata, curve/dossi, incroci (primi 5 m), passaggi pedonali/ciclabili, binari del tram, gallerie/ponti.</li>
+<li><b>Vietata solo la sosta</b> (fermata ok): divieto di sosta, fermata bus (15 m), stalli taxi/disabili, passi carrabili, davanti ai distributori (5 m), doppia fila.</li>
+<li>Scendendo: freno a mano, motore spento; in pendenza ruote sterzate + marcia bassa; controllo dietro prima di aprire la portiera.</li>
+</ul>
+<div class="box num"><div class="h">🔢 numeri</div>incrocio 5 m · fermata bus 15 m · distributore 5 m · senso unico lascia 3 m di carreggiata</div>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"Arresto e fermata sono la stessa cosa" → <b>FALSO</b>.</li>
+<li>"Davanti al passo carrabile posso sostare" → <b>FALSO</b> (solo fermata).</li>
+<li>"Il ciglio giallo-nero vieta la fermata" → <b>FALSO</b> (vieta la sosta).</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 17 ============ -->
+<details class="lesson" id="l17"><summary><span class="n">17</span> Trasporto e autostrada <span class="arrow">▶</span></summary>
+<div class="body">
+<h4>Trasporto persone, animali, cose</h4>
+<ul>
+<li>Numero passeggeri: si legge sulla <b>carta di circolazione</b>. Autovettura max 9, autocarro max 3, moto max 2.</li>
+<li><b>Animali</b>: 1 libero; da 2 in su serve rete/gabbia divisoria.</li>
+<li><b>Sporgenza carico</b>: anteriore = <b>ZERO</b>; posteriore = max 30% della lunghezza (pannello a strisce bianche/rosse); laterale = 30 cm dal centro delle luci.</li>
+<li><b>Triangolo</b>: posto a 1 m dal bordo, visibile a 100 m. Dietro: extraurbana 50 m, autostrada 100 m, urbana non obbligatorio.</li>
+</ul>
+<h4>Autostrada / extraurbana principale</h4>
+<ul>
+<li>Non entrano: veicoli senza motore, moto &lt; 150 cm³, veicoli che non fanno almeno 80 km/h, autostop.</li>
+<li><b>Corsia di emergenza</b>: solo emergenze, sosta max 3 ore, vietato dormirci, retromarcia vietata. <b>Aree di sosta</b>: fino a 24 ore.</li>
+<li>Vietati: inversione, retromarcia, gareggiare, file parallele (salvo coda).</li>
+</ul>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"La sporgenza anteriore del carico è ammessa" → <b>FALSO</b> (zero).</li>
+<li>"In autostrada entra una moto da 125" → <b>FALSO</b> (serve ≥ 150 cm³).</li>
+<li>"In corsia di emergenza posso fare retromarcia se ho sbagliato uscita" → <b>FALSO</b>.</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 18 ============ -->
+<details class="lesson" id="l18"><summary><span class="n">18</span> Comportamento del conducente <span class="arrow">▶</span></summary>
+<div class="body">
+<ul>
+<li>Vietato spostare/imbrattare segnali, gettare rifiuti, sporcare la strada (anche di fango).</li>
+<li><b>Abbagliato</b> da chi viene di fronte: NON rispondo con gli abbaglianti, rallento ed eventualmente accosto.</li>
+<li><b>Utenti deboli</b>: bambini, anziani, disabili. Non vedente = bastone <b>bianco</b>; sordocieco = bastone <b>bianco e rosso</b>.</li>
+<li>In coda non bloccare gli incroci/strade laterali. Distanza di sicurezza <b>sempre</b>, anche in traffico.</li>
+<li>Veicoli a 2 ruote: casco allacciato, luci sempre accese; con la <b>neve</b> non possono circolare.</li>
+<li><b>Auto ferma sui binari</b>: avvisare 112/113, spostarla anche rompendo le barriere. Con ferito sui binari: <b>prima libero i binari, poi assisto il ferito</b>.</li>
+<li><b>Clacson</b>: solo per pericolo immediato o trasporto malati gravi; mai per salutare o vicino a ospedali.</li>
+</ul>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"Non vedente = bastone bianco e rosso" → <b>FALSO</b> (bianco; bianco-rosso = sordocieco).</li>
+<li>"Col ferito sui binari assisto prima lui" → <b>FALSO</b> (prima libero i binari).</li>
+<li>"In coda intensa non serve la distanza" → <b>FALSO</b>.</li>
+<li>"Una supercar può superare i limiti" → <b>FALSO</b>.</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 19 ============ -->
+<details class="lesson" id="l19"><summary><span class="n">19</span> Incidenti, alcol, primo soccorso, assicurazione ⭐ <span class="arrow">▶</span></summary>
+<div class="body">
+<ul>
+<li>Causa più frequente di incidenti = <b>comportamento del conducente</b> (velocità, distanza).</li>
+<li><b>Alcol</b>: limite 0,5 g/l; <b>0,0 per neopatentati/under 21/professionali</b>. Misurato con l'etilometro.</li>
+<li><b>Aquaplaning</b>: la gomma plana sull'acqua → perdita di controllo (velocità alta o gomme consumate). Fondo <b>ghiacciato</b> = il più pericoloso.</li>
+</ul>
+<h4>Primo soccorso (molto testato)</h4>
+<ul>
+<li>Prima: metti in sicurezza, chiama <b>112/118</b>, non allontanarti.</li>
+<li><b>Casco</b> del motociclista: <b>MAI toglierlo</b> (solo alzare la visiera).</li>
+<li><b>Oggetti conficcati</b>: MAI estrarli (eccetto da bocca/gola per far respirare).</li>
+<li><b>Emorragia</b>: laccio a monte o tampona forte. <b>Shock</b>: sdraiato con piedi in alto. <b>Costole rotte</b>: semiseduto.</li>
+</ul>
+<h4>Responsabilità e assicurazione</h4>
+<ul>
+<li><b>Penale</b> = solo il conducente. <b>Civile</b> = conducente + proprietario. <b>Amministrativa</b> = multe.</li>
+<li><b>RCA</b> obbligatoria: copre danni a terzi entro il <b>massimale</b> (= tetto massimo); NON copre furto/incendio. Vietato circolare con assicurazione scaduta.</li>
+</ul>
+<div class="box num"><div class="h">🔢 numeri</div>alcol 0,5 (0,0 neopatentati) · ebbrezza grave oltre 1,5 g/l · emergenze 112/118</div>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"Tolgo il casco al motociclista ferito" → <b>FALSO</b>.</li>
+<li>"Estraggo la scheggia conficcata" → <b>FALSO</b>.</li>
+<li>"La responsabilità penale è anche del proprietario" → <b>FALSO</b> (solo conducente).</li>
+<li>"La RCA copre il furto" → <b>FALSO</b>.</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 20 ============ -->
+<details class="lesson" id="l20"><summary><span class="n">20</span> Patente e patente a punti ⭐ <span class="arrow">▶</span></summary>
+<div class="body">
+<ul>
+<li><b>Codice 01</b> (punto 12) = obbligo di occhiali/lenti.</li>
+<li><b>Età</b>: AM 14 · A1/B1 16 · A2/B 18 · A 24 (o 20 dopo la A2).</li>
+<li>La <b>B</b> abilita anche moto fino a 125 cc / 11 kW <b>solo in Italia</b>.</li>
+<li><b>Neopatentato 1° anno</b>: max 55 kW/t e 70 kW (scritto sulla carta di circolazione).</li>
+</ul>
+<h4>Patente a punti</h4>
+<ul>
+<li>Si parte da <b>20</b>, massimo <b>30</b>. Recupero: corso = +6; oppure 2 anni senza infrazioni → torni a 20.</li>
+<li><b>Decurtazione raddoppiata</b> nei primi 3 anni. A 0 punti → revisione (riesame).</li>
+<li><b>NON tolgono punti</b> (solo multa): sosta su passo carrabile, veicolo non revisionato, non esibire i documenti pur avendoli.</li>
+</ul>
+<h4>Rinnovo patente per età</h4>
+<ul>
+<li>fino a 50 anni → ogni 10 · 50-70 → ogni 5 · 70-80 → ogni 3 · oltre 80 → ogni 2.</li>
+</ul>
+<div class="box num"><div class="h">🔢 numeri</div>punti 20→max 30, corso +6 · neopatentato 55 kW/t e 70 kW · rinnovo 10/5/3/2 anni</div>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"Il veicolo non revisionato toglie punti" → <b>FALSO</b> (solo multa).</li>
+<li>"Con la patente B guido un 125 in tutta Europa" → <b>FALSO</b> (solo in Italia).</li>
+<li>"Si può arrivare a 40 punti" → <b>FALSO</b> (max 30).</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 21 ============ -->
+<details class="lesson" id="l21"><summary><span class="n">21</span> Tenuta di strada, gomme, freni <span class="arrow">▶</span></summary>
+<div class="body">
+<ul>
+<li><b>Aderenza</b> = forza che si oppone allo slittamento in curva. Ridotta da bagnato, ghiaccio, foglie, olio.</li>
+<li><b>Forza centrifuga</b> spinge verso l'esterno della curva; carico alto = forza ribaltante.</li>
+<li><b>Servosterzo e servofreno funzionano solo a motore acceso</b>.</li>
+<li><b>Gomme</b>: invernali = M+S; spessore minimo battistrada <b>auto 1,6 mm</b>, <b>moto 1 mm</b>. Pressione da libretto (sgonfia = consumo ai lati + aquaplaning).</li>
+<li><b>Freni</b>: di servizio (pedale) e di stazionamento (mano, anche di soccorso). Pastiglie sul disco. In lunghe discese usa il <b>freno motore</b>.</li>
+<li><b>ABS</b>: evita il bloccaggio delle ruote → puoi frenare a fondo e sterzare insieme.</li>
+</ul>
+<div class="box num"><div class="h">🔢 numeri</div>battistrada auto 1,6 mm / moto 1 mm · gomme invernali M+S</div>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"Il servosterzo funziona a motore spento" → <b>FALSO</b>.</li>
+<li>"L'ammortizzatore scarico è solo comfort" → <b>FALSO</b> (è sicurezza).</li>
+<li>"Con l'ABS a ruote bloccate il veicolo si ferma dritto sterzando" → l'ABS proprio <b>evita</b> il bloccaggio.</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 22 ============ -->
+<details class="lesson" id="l22"><summary><span class="n">22</span> Inquinamento e spie <span class="arrow">▶</span></summary>
+<div class="body">
+<ul>
+<li><b>Fumo nero</b> = forte inquinamento → multa + ritiro carta di circolazione. Più consumo = più inquino.</li>
+<li>Ridurre consumi: meno peso, niente portapacchi inutile, velocità costante, finestrini chiusi.</li>
+<li><b>Olio esausto e batterie</b>: altamente inquinanti → centro/officina autorizzata, mai nei tombini.</li>
+</ul>
+<h4>Spie — colori</h4>
+<ul>
+<li><b>Verde</b>: anabbaglianti, fendinebbia anteriore. <b>Blu</b>: abbaglianti. <b>Giallo</b>: retronebbia, sbrinamento, lunotto termico.</li>
+<li><b>Rosso</b> (= pericolo, fermati): temperatura acqua, pressione olio, freni, freno a mano inserito, cinture, 4 frecce, <b>spia batteria/generatore</b> (= non si ricarica più).</li>
+</ul>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"La spia rossa della batteria = batteria già scarica" → <b>FALSO</b> (non si sta più ricaricando).</li>
+<li>"L'abbagliante ha la spia verde" → <b>FALSO</b> (blu).</li>
+<li>"Posso buttare l'olio esausto nel tombino" → <b>FALSO</b>.</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 23 ============ -->
+<details class="lesson" id="l23"><summary><span class="n">23</span> Veicoli a due ruote <span class="arrow">▶</span></summary>
+<div class="body">
+<ul>
+<li>Con la B guidi un motociclo fino a 125 cc / 11 kW <b>solo in Italia</b>.</li>
+<li>Aderenza minore su tombini, rotaie, strisce bagnate → niente manovre brusche.</li>
+<li><b>Casco</b>: obbligatorio conducente e passeggero; assorbe <b>un solo urto</b> → dopo una caduta va sostituito. Dev'essere <b>omologato</b> (E3 = Italia) e ben allacciato. Durata ~5 anni.</li>
+<li><b>Senza casco / mal allacciato</b>: multa + fermo del veicolo + 5 punti.</li>
+<li>Spessore minimo battistrada moto = 1 mm. Pulsante rosso d'emergenza = spegne il motore senza staccare le mani.</li>
+<li><b>Catena di trasmissione</b>: se si rompe può bloccare la ruota posteriore → va lubrificata, mai sgrassata.</li>
+</ul>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"Dopo una botta il casco si può riusare" → <b>FALSO</b> (assorbe un solo urto).</li>
+<li>"Il casco non omologato va bene se è bello" → <b>FALSO</b> (serve omologazione).</li>
+<li>"Casco slacciato è meglio di niente" → conta come <b>non averlo</b> (5 punti).</li>
+</ul></div>
+</div></details>
+
+<!-- ============ LEZIONE 24 ============ -->
+<details class="lesson" id="l24"><summary><span class="n">24</span> Rimorchio e traino <span class="arrow">▶</span></summary>
+<div class="body">
+<ul>
+<li><b>Traino veicolo in avaria</b>: collegamento solido ben segnalato (straccio rosso al centro); il trainato espone il triangolo; a motore spento niente servosterzo/servofreno → piano. <b>In autostrada il traino è vietato</b> (solo rimorchi).</li>
+<li><b>Carrello appendice</b>: NON è un rimorchio, ha la targa ripetitrice, segue i limiti normali della motrice.</li>
+<li><b>Patenti</b>: rimorchio leggero ≤ 750 kg → B; complesso ≤ 4250 kg → B96; oltre → BE (fino a 7000 kg).</li>
+<li><b>Alcol 0,0</b> se il complesso supera 3,5 t. Complesso oltre 7 m: niente terza corsia in autostrada.</li>
+<li><b>Limiti velocità col rimorchio</b>: 50 urbana / 70 extraurbana / 80 autostrada.</li>
+<li><b>Rapporti di traino</b>: rimorchio senza freni = max 0,5× il peso della motrice; con freni = fino a 1× (quanto la motrice).</li>
+<li><b>Targa ripetitrice del rimorchio = gialla</b>, sempre illuminata. Catadiottri posteriori triangolari.</li>
+<li><b>Catena/cavetto di sicurezza</b>: trattiene il rimorchio se la calotta si sgancia.</li>
+</ul>
+<div class="box num"><div class="h">🔢 numeri</div>leggero ≤750 kg · B96 ≤4250 · BE ≤7000 · alcol 0,0 se &gt;3,5t · oltre 7 m no 3ª corsia · 50/70/80 km/h · senza freni 0,5× / con freni 1×</div>
+<div class="box trap"><div class="h">🪤 trabocchetti</div><ul>
+<li>"Il carrello appendice segue i limiti dei rimorchi" → <b>FALSO</b> (limiti normali).</li>
+<li>"Col rimorchio in autostrada vado a 130" → <b>FALSO</b> (80).</li>
+<li>"In autostrada posso trainare un'auto in panne" → <b>FALSO</b> (vietato).</li>
+</ul></div>
+</div></details>
+
+<h2 class="sec">🎯 Il piano per oggi</h2>
+<div class="card">
+<ol class="big">
+<li><b>Adesso</b>: leggi 2 volte i NUMERI A MEMORIA e le PAROLE-TRABOCCHETTO in cima.</li>
+<li><b>Mattina/pomeriggio</b>: scorri le 24 lezioni, soffermandoti sui riquadri rossi (trabocchetti) e quelli verdi (numeri).</li>
+<li><b>Poi quiz veri</b>: scarica <b>"Quiz Patente Ufficiale 2026"</b> (gratis, iOS/Android) o usa <b>ilportaledellautomobilista</b>. Fai schede da 30 domande come l'esame.</li>
+<li><b>Regola d'oro</b>: ogni domanda sbagliata → torna alla lezione qui sopra, rileggi, e rifai quel tema. Quando fai schede con <b>0–2 errori costanti</b>, sei pronto.</li>
+<li><b>All'esame</b>: leggi ogni frase <b>due volte</b>, cerca la parola-trabocchetto (sempre/mai/solo/anche), e fidati della regola — non del "mi suona giusto".</li>
+</ol>
+<p class="mini">Materiale generato dalle trascrizioni dei tuoi 24 video di teoria, integrato col Codice della Strada. Verifica sempre i numeri critici facendo i quiz ufficiali.</p>
+</div>
+
+</div>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
